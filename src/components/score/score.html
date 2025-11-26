@@ -1,0 +1,15 @@
+<div style="margin-top: 15px;">
+
+    @for(x of arr; track $index){
+    <div class="col-8"
+        style="padding: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; ">
+        <div class="row">
+            @for(m of x; track $index){
+            <div style="padding: 10px; border-radius: 50%; height: 2.5vw; width: 2.5vw; border: solid 1px white;"
+                [style.background-color]="m"></div>
+
+            }
+        </div>
+    </div>
+    }
+</div>

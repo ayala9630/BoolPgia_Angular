@@ -1,0 +1,22 @@
+<div style="display: flex;">
+    <div>
+        <button (click)="checkSolution()" class="btn" style="display: flex;">
+            <h1 style="font-size: 5rem;">🔎 <h6 style="color: white;">check</h6></h1>
+           
+        </button>
+    </div>
+    <div style="padding: 10px; border: solid black 2px; gap: 4px;">
+        @for(ii of mat; track $index; let i=$index){
+        <div style="padding: 10px; display: flex; align-items: center; justify-content: center; gap: 4px;">
+            @for(jj of ii; track $index; let j=$index ){
+            <button class="btn"
+                style="padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 3px; border-radius: 50%; height: 5vw; width: 5vw;"
+                [style.background-color]="mat[i][j]" [style.border]="matBorder[i][j]" [disabled]="matDisabled[i][j]"
+                (click)="chooseCircle(i,j)">
+            </button>
+            }
+        </div>
+        }
+
+    </div>
+</div>

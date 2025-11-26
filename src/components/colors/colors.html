@@ -1,0 +1,19 @@
+<div class="row"
+style="padding: 10px; border: solid black 2px; display: flex; align-content: center; justify-content: center; gap: 3px;">
+<h1 style="color: white; text-align: center;">בול פגיעה🎨</h1>
+    @for(c of colors; track $index){
+    <button style="width: 10vh; height: 10vh; display: flex; align-content: center; justify-content:center;"
+        class="btn col-8" [style.background-color]="c" [disabled]="colorDisabled[$index]" (click)="paint(c)">
+    </button>
+    }
+    <button style="width: 10vh; height: 10vh; display: flex; align-content: center; justify-content:center;background-color: rgb(211,211,211);"
+        class="btn col-8"  (click)="paint('rgb(211,211,211)')">
+        <h4>Reset</h4>
+    </button>
+    <div style="width: 100vw; display: flex; justify-content: center;">
+        <app-game-board [curColor]="curColor" (userSolution)="setSolution($event)"></app-game-board>
+        <app-score [colorsArr]="colors" [userSolution_score]="userSolution"></app-score>
+    </div>
+</div>
+<!-- <router-outlet /> -->
+
